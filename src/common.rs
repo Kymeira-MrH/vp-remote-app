@@ -2515,7 +2515,21 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+/// VP Remote by VantagePoint Networks: built-in branding and locked settings.
+/// The api server is where the app reports its ID so the engineer's admin page can see it;
+/// approve-mode "click" means no password access, so every session needs the client's Accept.
+const VP_REMOTE_APP_NAME: &str = "VP Remote";
+const VP_REMOTE_API_SERVER: &str = "https://remote.vpnetworks.co.uk";
+
+fn load_vp_remote_settings() {
+    *config::APP_NAME.write().unwrap() = VP_REMOTE_APP_NAME.to_owned();
+    let mut overwrite = config::OVERWRITE_SETTINGS.write().unwrap();
+    overwrite.insert("api-server".to_owned(), VP_REMOTE_API_SERVER.to_owned());
+    overwrite.insert("approve-mode".to_owned(), "click".to_owned());
+}
+
 pub fn load_custom_client() {
+    load_vp_remote_settings();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
