@@ -1,0 +1,14 @@
+name: VP Remote - Windows build
+
+# Builds only the Windows (x64/arm64) app. Unsigned until a code-signing certificate is added.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "vp-remote-dev"
+      windows-only: true
